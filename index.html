@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#3E2723" />
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Khady's">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <title>KHADY'S FOOD & EVENT</title>
+    
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="https://i.ibb.co/vxjPXKMT/1759906760837.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/vxjPXKMT/1759906760837.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+              script: ['Great Vibes', 'cursive'],
+            },
+            colors: {
+              brand: {
+                brown: '#3E2723',
+                orange: '#FF6F00',
+                gold: '#FFD700',
+                cream: '#FFF8E1',
+                green: '#2E7D32',
+                light: '#FAFAFA'
+              }
+            },
+            animation: {
+              'wave': 'wave 2.5s infinite',
+              'fade-in': 'fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+              'slide-up': 'slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+              'pulse-slow': 'pulse-slow 4s ease-in-out infinite',
+              'marquee': 'marquee 20s linear infinite',
+              'cart-pop': 'cartPop 0.4s ease-in-out',
+            },
+            keyframes: {
+              wave: {
+                '0%, 100%': { transform: 'rotate(0deg)' },
+                '10%, 30%, 50%': { transform: 'rotate(14deg)' },
+                '20%, 40%, 60%': { transform: 'rotate(-8deg)' },
+              },
+              fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+              slideUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+              marquee: { '0%': { transform: 'translateX(0%)' }, '100%': { transform: 'translateX(-50%)' } },
+              cartPop: { '0%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.3)' }, '100%': { transform: 'scale(1)' } },
+              'pulse-slow': { '0%, 100%': { transform: 'scale(1)', opacity: '1' }, '50%': { transform: 'scale(1.05)', opacity: '0.9' } }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      body {
+        background-color: #FAFAFA;
+        overscroll-behavior-y: none; /* Bloque le Pull-to-refresh sur Android */
+        -webkit-tap-highlight-color: transparent;
+        padding-bottom: env(safe-area-inset-bottom);
+        user-select: none; /* Évite la sélection de texte accidentelle sur mobile */
+        touch-action: manipulation;
+      }
+      .marquee-container::before, .marquee-container::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: 50px;
+        height: 100%;
+        z-index: 2;
+      }
+      .marquee-container::before { left: 0; background: linear-gradient(to right, #3E2723, transparent); }
+      .marquee-container::after { right: 0; background: linear-gradient(to left, #3E2723, transparent); }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.88.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="text-[#3E2723] antialiased selection:bg-brand-brown selection:text-white">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

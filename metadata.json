@@ -1,0 +1,8 @@
+{
+  "name": "KHADY'S FOOD & EVENT",
+  "description": "Application mobile intelligente pour restaurant africain à Niamey avec IA Gemini intégrée.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
